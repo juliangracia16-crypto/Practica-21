@@ -12,6 +12,29 @@ function mostrarMensaje(texto, esError){
     resultado.append(p);
 }
 
+function mostrarPokemon(data){
+    const tipos = data.types.map(type => tipos.type.name).join(', ');
+
+    const titulo = document.createElement('h2');
+    titulo.textContent = data.name + ' (#' + data.id + ')';
+
+    const imagen = document.createElement('img');
+    imagen.src = data.sprites.front_default;
+    imagen.alt = data.name;
+
+    const altura = document.createElement('p');
+    altura.textContent = 'Altura: ' + data.height;
+
+    const peso = document.createElement('p');
+    peso.textContent = 'Peso: ' + data.wight;
+
+    const tiposP = document.createElement('p');
+    tiposP.textContent = 'Tipos: ' + tipos;
+
+    resultado.textContent = '';
+    resultado.append(titulo, imagen, altura, peso, tiposP);
+}
+
 function buscarPokemon() {
     const nombre = input.ariaValueMax.toLowwerCase().trim();
 
@@ -22,5 +45,21 @@ function buscarPokemon() {
 
     mostrarMensaje('Cargando...', false);
 
-    fetch('https://pokeapi.co/api/v2/pokemon/' + nombre).then
+    fetch('https://pokeapi.co/api/v2/pokemon/' + nombre).then(response => {
+        if(!response.ok){
+            throw new Error('No encontrado');   
+        }
+            return response.json();
+        }).then(data => {
+            mostrarPokemon(data);
+        }).catch(error => {
+            mostrarMensaje('Pokemon no encontrado', true);
+        })
 }
+
+boton.addEventListener('click', buscarPokemon);
+input.addEventListener('keydown', event => {
+    if(event.key == 'Enter'){
+        buscarPokemon();
+    }
+})
