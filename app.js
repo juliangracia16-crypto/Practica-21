@@ -9,11 +9,11 @@ function mostrarMensaje(texto, esError){
     if(esError){
         parrafo.className = 'error';
     }
-    resultado.append(p);
+    resultado.append(parrafo);
 }
 
 function mostrarPokemon(data){
-    const tipos = data.types.map(type => tipos.type.name).join(', ');
+    const tipos = data.types.map(type => type.type.name).join(', ');
 
     const titulo = document.createElement('h2');
     titulo.textContent = data.name + ' (#' + data.id + ')';
@@ -36,7 +36,7 @@ function mostrarPokemon(data){
 }
 
 function buscarPokemon() {
-    const nombre = input.ariaValueMax.toLowwerCase().trim();
+    const nombre = input.value.toLowerCase().trim();
 
     if(nombre === ''){
         mostrarMensaje('Escribe un nombre', true);
